@@ -28,10 +28,8 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0 14px;border:1px solid
 <p>Beautiful gifts for every special person</p>
 <p><b>Free Delivery</b></p>
 </header>
-
 <div class="wrap">
 <div id="products"></div>
-
 <section id="order">
 <h2>Place Your Order</h2>
 <label>Select Gift</label><select id="gift"></select>
@@ -47,28 +45,24 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0 14px;border:1px solid
 <h3 id="total"></h3>
 <button onclick="nextToPayment()">Next to Payment →</button>
 </section>
-
 <section id="payment">
 <h2 class="center">Payment</h2>
 <p class="center">Scan this QR code to make the payment.</p>
 <img class="qr" src="IMG_20261229_111321_168.jpg" alt="Payment QR Code">
 <p class="center">UPI ID (tap to copy)</p>
-<div class="upibox" onclick="copyUpi()">
-<span>pleasehelpkumar12@fam</span><b>📋</b>
-</div>
+<div class="upibox" onclick="copyUpi()"><span>pleasehelpkumar12@fam</span><b>📋</b></div>
 <button class="green" id="payBtn" onclick="payNow()">Pay Now</button>
 <p class="center">Payment karne ke baad wapas isi page par aao, phir neeche wala button dabao.</p>
 <button class="green" onclick="placeOrder()">Place Order on WhatsApp</button>
 <p class="center">WhatsApp par payment ka screenshot bhi bhej dena.</p>
 </section>
 </div>
-
 <script>
 const products=[
-{name:"Normal Boyfriend Hamper",price:699,img:"Screenshot_20261229-095606.jpg",desc:"Wallet, perfume, chocolates, keychain and a greeting card."},
-{name:"Premium Boyfriend Hamper",price:2999,img:"Screenshot_20261229-095612.jpg",desc:"Shirt, trouser, name bottle, watch, wallet, chocolate, perfume and a card."},
-{name:"Normal Birthday Box",price:599,img:"Screenshot_20261229-095619.jpg",desc:"Teddy, photo prints, birthday candle, card, photo keychain and chocolates. Please send your photo on WhatsApp after ordering."},
-{name:"Premium Birthday Box",price:2899,img:"Screenshot_20261229-095624.jpg",desc:"Shirt, trouser, name bottle, teddy, photo prints, chocolates, watch and a card. Please send your photo on WhatsApp after ordering."}
+{name:"Normal Boyfriend Hamper",price:699,img:"IMG_20261229_123037_676.jpg",desc:"Wallet, perfume, chocolates, keychain and a greeting card."},
+{name:"Premium Boyfriend Hamper",price:1599,img:"IMG_20261229_123055_668.jpg",desc:"Shirt, trouser, name bottle, watch, wallet, chocolate, perfume and a card."},
+{name:"Normal Birthday Box",price:599,img:"IMG_20261229_123108_275.jpg",desc:"Teddy, photo prints, birthday candle, card, photo keychain and chocolates. Please send your photo on WhatsApp after ordering."},
+{name:"Premium Birthday Box",price:1599,img:"IMG_20261229_123123_808.jpg",desc:"Shirt, trouser, name bottle, teddy, photo prints, chocolates, watch and a card. Please send your photo on WhatsApp after ordering."}
 ];
 const grid=document.getElementById("products");
 const gift=document.getElementById("gift");
@@ -87,10 +81,7 @@ function nextToPayment(){
 const n=document.getElementById("customerName").value.trim();
 const ph=document.getElementById("customerPhone").value.trim();
 const ad=document.getElementById("customerAddress").value.trim();
-if(!n||!ph||!ad){
-alert("Please fill your name, phone number and delivery address first.");
-return;
-}
+if(!n||!ph||!ad){alert("Please fill your name, phone number and delivery address first.");return;}
 document.getElementById("payment").style.display="block";
 document.getElementById("payment").scrollIntoView({behavior:"smooth"});
 }
