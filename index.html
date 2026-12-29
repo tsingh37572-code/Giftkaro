@@ -39,11 +39,11 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0 14px;border:1px solid
 <select id="colour"><option>Black</option><option>Red</option><option>Pink</option><option>Blue</option><option>White</option></select>
 <label>Choose Size (for shirt and trouser)</label>
 <select id="size"><option>Not Needed</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
-<label>Your Name</label><input id="name" placeholder="Enter your name">
-<label>Your Phone Number</label><input id="phone" placeholder="Enter your phone number">
-<label>Delivery Address</label><textarea id="address" placeholder="Enter full delivery address"></textarea>
-<label>Gift Message</label><textarea id="message" placeholder="Write your gift message"></textarea>
-<label>Sender Name</label><input id="sender" placeholder="Enter sender name">
+<label>Your Name</label><input id="customerName" placeholder="Enter your name">
+<label>Your Phone Number</label><input id="customerPhone" placeholder="Enter your phone number">
+<label>Delivery Address</label><textarea id="customerAddress" placeholder="Enter full delivery address"></textarea>
+<label>Gift Message</label><textarea id="giftMessage" placeholder="Write your gift message"></textarea>
+<label>Sender Name</label><input id="senderName" placeholder="Enter sender name">
 <h3 id="total"></h3>
 <button onclick="nextToPayment()">Next to Payment →</button>
 </section>
@@ -84,7 +84,10 @@ document.getElementById("payBtn").innerText="Pay Rs. "+p.price+" Now";
 function selectGift(i){gift.value=i;updatePay();document.getElementById("order").scrollIntoView({behavior:"smooth"});}
 gift.onchange=updatePay;updatePay();
 function nextToPayment(){
-if(!name.value.trim()||!phone.value.trim()||!address.value.trim()){
+const n=document.getElementById("customerName").value.trim();
+const ph=document.getElementById("customerPhone").value.trim();
+const ad=document.getElementById("customerAddress").value.trim();
+if(!n||!ph||!ad){
 alert("Please fill your name, phone number and delivery address first.");
 return;
 }
@@ -98,8 +101,8 @@ window.location.href="upi://pay?pa=pleasehelpkumar12@fam&pn=Tinku%20Kumar&am="+p
 function copyUpi(){navigator.clipboard.writeText("pleasehelpkumar12@fam");alert("UPI ID copied");}
 function placeOrder(){
 const p=products[gift.value];
-const text=`New Order%0A%0AGift: ${p.name}%0APrice: Rs. ${p.price}%0AColour: ${colour.value}%0ASize: ${size.value}%0AName: ${name.value}%0APhone: ${phone.value}%0AAddress: ${address.value}%0AGift Message: ${message.value}%0ASender Name: ${sender.value}%0A%0AI have made the payment. I am sending the payment screenshot.`;
-window.open("https://wa.me/919065689915?text="+text,"_blank");
+const text="New Order\n\nGift: "+p.name+"\nPrice: Rs. "+p.price+"\nColour: "+document.getElementById("colour").value+"\nSize: "+document.getElementById("size").value+"\nName: "+document.getElementById("customerName").value+"\nPhone: "+document.getElementById("customerPhone").value+"\nAddress: "+document.getElementById("customerAddress").value+"\nGift Message: "+document.getElementById("giftMessage").value+"\nSender Name: "+document.getElementById("senderName").value+"\n\nI have made the payment. I am sending the payment screenshot.";
+window.open("https://wa.me/919065689915?text="+encodeURIComponent(text),"_blank");
 }
 </script>
 </body>
