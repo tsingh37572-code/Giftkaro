@@ -12,11 +12,14 @@ header{background:#c2185b;color:#fff;text-align:center;padding:20px}
 .card img{width:100%;height:260px;object-fit:cover}
 .card .box{padding:14px}
 .price{font-size:22px;font-weight:bold;color:#c2185b}
-button{background:#c2185b;color:#fff;border:0;padding:12px 18px;border-radius:8px;font-size:16px;cursor:pointer;width:100%}
+button{background:#c2185b;color:#fff;border:0;padding:12px 18px;border-radius:8px;font-size:16px;cursor:pointer;width:100%;margin:6px 0}
+.green{background:#1da851}
+.blue{background:#1565c0}
 section{max-width:700px;margin:20px auto;background:#fff;padding:20px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 input,select,textarea{width:100%;padding:11px;margin:6px 0 14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
 .qr{text-align:center}
 .qr img{width:260px;max-width:90%}
+.upi{font-size:18px;font-weight:bold;background:#f1f1f1;padding:12px;border-radius:8px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -52,9 +55,15 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0 14px;border:1px solid
 
 <section class="qr">
 <h2>Payment</h2>
-<p>Scan this QR code to make the payment.</p>
+<p>Tap the button below to pay with any UPI app.</p>
+<button class="green" id="payBtn" onclick="payNow()">Pay Now</button>
+<p>Or scan this QR code to make the payment.</p>
 <img src="Screenshot_20261229-082251.jpg" alt="Payment QR Code">
+<p>UPI ID</p>
+<p class="upi">pleasehelpkumar12@fam</p>
+<button class="blue" onclick="copyUpi()">Copy UPI ID</button>
 <p>After payment, please send the payment screenshot on WhatsApp.</p>
+<button class="green" onclick="sendScreenshot()">Send Payment Screenshot on WhatsApp</button>
 </section>
 
 <script>
@@ -70,13 +79,29 @@ products.forEach((p,i)=>{
 grid.innerHTML+=`<div class="card"><img src="${p.img}" alt="${p.name}"><div class="box"><h3>${p.name}</h3><p>${p.desc}</p><p>You can send this gift to anyone: boyfriend, girlfriend, friend, brother, sister, mother, father, anyone.</p><p class="price">Rs. ${p.price}</p><button onclick="selectGift(${i})">Buy Now</button></div></div>`;
 gift.innerHTML+=`<option value="${i}">${p.name} - Rs. ${p.price}</option>`;
 });
-function updateTotal(){document.getElementById("total").innerText="Total Amount: Rs. "+products[gift.value].price+" (Free Delivery)";}
+function updateTotal(){
+const p=products[gift.value];
+document.getElementById("total").innerText="Total Amount: Rs. "+p.price+" (Free Delivery)";
+document.getElementById("payBtn").innerText="Pay Rs. "+p.price+" Now";
+}
 function selectGift(i){gift.value=i;updateTotal();document.getElementById("order").scrollIntoView({behavior:"smooth"});}
 gift.onchange=updateTotal;updateTotal();
 function placeOrder(){
 const p=products[gift.value];
 const text=`New Order%0A%0AGift: ${p.name}%0APrice: Rs. ${p.price}%0AColour: ${colour.value}%0ASize: ${size.value}%0AName: ${name.value}%0APhone: ${phone.value}%0AAddress: ${address.value}%0AGift Message: ${message.value}%0ASender Name: ${sender.value}`;
 window.open("https://wa.me/919065689915?text="+text,"_blank");
+}
+function payNow(){
+const p=products[gift.value];
+window.location.href="upi://pay?pa=pleasehelpkumar12@fam&pn=Tinku%20Kumar&am="+p.price+"&cu=INR&tn=GiftKaro%20Order";
+}
+function copyUpi(){
+navigator.clipboard.writeText("pleasehelpkumar12@fam");
+alert("UPI ID copied");
+}
+function sendScreenshot(){
+const p=products[gift.value];
+window.open("https://wa.me/919065689915?text=I%20have%20paid%20Rs.%20"+p.price+"%20for%20"+encodeURIComponent(p.name)+".%20I%20am%20sending%20the%20payment%20screenshot.","_blank");
 }
 </script>
 </body>
