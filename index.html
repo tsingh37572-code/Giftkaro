@@ -5,66 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GiftKaro</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#fff5f7;color:#222}
-header{background:#c2185b;color:#fff;text-align:center;padding:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:16px;max-width:1100px;margin:auto}
-.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.card img{width:100%;height:260px;object-fit:cover}
-.card .box{padding:14px}
-.price{font-size:22px;font-weight:bold;color:#c2185b}
-button{background:#c2185b;color:#fff;border:0;padding:12px 18px;border-radius:8px;font-size:16px;cursor:pointer;width:100%;margin:6px 0}
-.green{background:#1da851}
+body{font-family:Arial,sans-serif;margin:0;background:#fff0f5;color:#222}
+header{background:#e91e63;color:#fff;text-align:center;padding:25px 15px}
+.wrap{max-width:800px;margin:auto;padding:15px}
+.card,section{background:#fff;padding:18px;border-radius:15px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.card img{width:100%;border-radius:12px}
+.price{font-size:24px;font-weight:bold;color:#e91e63}
+button{background:#e91e63;color:#fff;border:0;padding:14px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer;width:100%;margin:8px 0}
+.green{background:#20b455}
 .blue{background:#1565c0}
-section{max-width:700px;margin:20px auto;background:#fff;padding:20px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-input,select,textarea{width:100%;padding:11px;margin:6px 0 14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
-.qr{text-align:center}
-.qr img{width:260px;max-width:90%}
-.upi{font-size:18px;font-weight:bold;background:#f1f1f1;padding:12px;border-radius:8px;word-break:break-all}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
+.qr{display:block;width:100%;max-width:320px;margin:15px auto;border-radius:12px}
+.center{text-align:center}
+.upi{font-size:19px;font-weight:bold;background:#f1f1f1;padding:14px;border-radius:10px;word-break:break-all;text-align:center}
 </style>
 </head>
 <body>
 <header>
-<h1>GiftKaro</h1>
+<h1>🎁 GiftKaro</h1>
 <p>Beautiful gifts for every special person</p>
-<p>Free Delivery</p>
+<p><b>Free Delivery</b></p>
 </header>
 
-<div class="grid" id="products"></div>
+<div class="wrap">
+<div id="products"></div>
 
 <section id="order">
 <h2>Place Your Order</h2>
-<label>Select Gift</label>
-<select id="gift"></select>
+<label>Select Gift</label><select id="gift"></select>
 <label>Choose Colour</label>
 <select id="colour"><option>Black</option><option>Red</option><option>Pink</option><option>Blue</option><option>White</option></select>
 <label>Choose Size (for shirt and trouser)</label>
 <select id="size"><option>Not Needed</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
-<label>Your Name</label>
-<input id="name" placeholder="Enter your name">
-<label>Your Phone Number</label>
-<input id="phone" placeholder="Enter your phone number">
-<label>Delivery Address</label>
-<textarea id="address" placeholder="Enter full delivery address"></textarea>
-<label>Gift Message</label>
-<textarea id="message" placeholder="Write your gift message"></textarea>
-<label>Sender Name</label>
-<input id="sender" placeholder="Enter sender name">
-<h3 id="total"></h3>
+<label>Your Name</label><input id="name" placeholder="Enter your name">
+<label>Your Phone Number</label><input id="phone" placeholder="Enter your phone number">
+<label>Delivery Address</label><textarea id="address" placeholder="Enter full delivery address"></textarea>
+<label>Gift Message</label><textarea id="message" placeholder="Write your gift message"></textarea>
+<label>Sender Name</label><input id="sender" placeholder="Enter sender name">
 <button onclick="placeOrder()">Place Order on WhatsApp</button>
 </section>
 
-<section class="qr">
-<h2>Payment</h2>
-<p>Tap the button below to pay with any UPI app.</p>
-<button class="green" id="payBtn" onclick="payNow()">Pay Now</button>
-<p>Or scan this QR code to make the payment.</p>
-<img src="IMG_20261229_111321_168.jpg" alt="Payment QR Code">
-<p>UPI ID</p>
+<section>
+<h2 class="center">Payment</h2>
+<p class="center">Scan this QR code to make the payment.</p>
+<img class="qr" src="IMG_20261229_111321_168.jpg" alt="Payment QR Code">
+<p class="center">UPI ID</p>
 <p class="upi">pleasehelpkumar12@fam</p>
 <button class="blue" onclick="copyUpi()">Copy UPI ID</button>
-<p>After payment, please send the payment screenshot on WhatsApp.</p>
+<button class="green" id="payBtn" onclick="payNow()">Pay Now</button>
 <button class="green" onclick="sendScreenshot()">Send Payment Screenshot on WhatsApp</button>
 </section>
+</div>
 
 <script>
 const products=[
@@ -76,16 +67,14 @@ const products=[
 const grid=document.getElementById("products");
 const gift=document.getElementById("gift");
 products.forEach((p,i)=>{
-grid.innerHTML+=`<div class="card"><img src="${p.img}" alt="${p.name}"><div class="box"><h3>${p.name}</h3><p>${p.desc}</p><p>You can send this gift to anyone: boyfriend, girlfriend, friend, brother, sister, mother, father, anyone.</p><p class="price">Rs. ${p.price}</p><button onclick="selectGift(${i})">Buy Now</button></div></div>`;
+grid.innerHTML+=`<div class="card"><img src="${p.img}" alt="${p.name}"><h2>${p.name}</h2><p>${p.desc}</p><p>You can send this gift to anyone.</p><p class="price">Rs. ${p.price}</p><button onclick="selectGift(${i})">Buy Now</button></div>`;
 gift.innerHTML+=`<option value="${i}">${p.name} - Rs. ${p.price}</option>`;
 });
-function updateTotal(){
-const p=products[gift.value];
-document.getElementById("total").innerText="Total Amount: Rs. "+p.price+" (Free Delivery)";
-document.getElementById("payBtn").innerText="Pay Rs. "+p.price+" Now";
+function updatePay(){
+document.getElementById("payBtn").innerText="Pay Rs. "+products[gift.value].price+" Now";
 }
-function selectGift(i){gift.value=i;updateTotal();document.getElementById("order").scrollIntoView({behavior:"smooth"});}
-gift.onchange=updateTotal;updateTotal();
+function selectGift(i){gift.value=i;updatePay();document.getElementById("order").scrollIntoView({behavior:"smooth"});}
+gift.onchange=updatePay;updatePay();
 function placeOrder(){
 const p=products[gift.value];
 const text=`New Order%0A%0AGift: ${p.name}%0APrice: Rs. ${p.price}%0AColour: ${colour.value}%0ASize: ${size.value}%0AName: ${name.value}%0APhone: ${phone.value}%0AAddress: ${address.value}%0AGift Message: ${message.value}%0ASender Name: ${sender.value}`;
@@ -95,10 +84,7 @@ function payNow(){
 const p=products[gift.value];
 window.location.href="upi://pay?pa=pleasehelpkumar12@fam&pn=Tinku%20Kumar&am="+p.price+"&cu=INR&tn=GiftKaro%20Order";
 }
-function copyUpi(){
-navigator.clipboard.writeText("pleasehelpkumar12@fam");
-alert("UPI ID copied");
-}
+function copyUpi(){navigator.clipboard.writeText("pleasehelpkumar12@fam");alert("UPI ID copied");}
 function sendScreenshot(){
 const p=products[gift.value];
 window.open("https://wa.me/919065689915?text=I%20have%20paid%20Rs.%20"+p.price+"%20for%20"+encodeURIComponent(p.name)+".%20I%20am%20sending%20the%20payment%20screenshot.","_blank");
