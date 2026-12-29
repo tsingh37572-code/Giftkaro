@@ -13,6 +13,7 @@ header{background:#e91e63;color:#fff;text-align:center;padding:25px 15px}
 .price{font-size:24px;font-weight:bold;color:#e91e63}
 button{background:#e91e63;color:#fff;border:0;padding:14px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer;width:100%;margin:8px 0}
 .green{background:#20b455}
+.grey{background:#777}
 input,select,textarea{width:100%;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
 .qr{display:block;width:100%;max-width:320px;margin:15px auto;border-radius:12px}
 .center{text-align:center}
@@ -46,6 +47,7 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0 14px;border:1px solid
 <button onclick="nextToPayment()">Next to Payment →</button>
 </section>
 <section id="payment">
+<button class="grey" onclick="backToOrder()">← Back</button>
 <h2 class="center">Payment</h2>
 <p class="center">Scan this QR code to make the payment.</p>
 <img class="qr" src="IMG_20261229_111321_168.jpg" alt="Payment QR Code">
@@ -82,8 +84,16 @@ const n=document.getElementById("customerName").value.trim();
 const ph=document.getElementById("customerPhone").value.trim();
 const ad=document.getElementById("customerAddress").value.trim();
 if(!n||!ph||!ad){alert("Please fill your name, phone number and delivery address first.");return;}
+document.getElementById("products").style.display="none";
+document.getElementById("order").style.display="none";
 document.getElementById("payment").style.display="block";
-document.getElementById("payment").scrollIntoView({behavior:"smooth"});
+window.scrollTo(0,0);
+}
+function backToOrder(){
+document.getElementById("payment").style.display="none";
+document.getElementById("products").style.display="block";
+document.getElementById("order").style.display="block";
+document.getElementById("order").scrollIntoView();
 }
 function payNow(){
 const p=products[gift.value];
