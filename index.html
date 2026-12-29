@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GiftKaro - Gift Hampers</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#fff7f9;color:#222}
+header{background:#e91e63;color:#fff;padding:14px;text-align:center;position:sticky;top:0}
+header b{font-size:24px}
+nav button{margin:4px;padding:8px 12px;border:0;border-radius:20px;background:#fff;color:#e91e63;font-weight:bold}
+.page{display:none;padding:14px;max-width:520px;margin:auto}
+.page.on{display:block}
+.card{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 8px #ddd}
+.price{color:#e91e63;font-size:22px;font-weight:bold}
+.mrp{text-decoration:line-through;color:#888}
+.buy{background:#e91e63;color:#fff;border:0;width:100%;padding:14px;border-radius:10px;font-size:17px;font-weight:bold;margin-top:10px}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.chip{display:inline-block;padding:8px 12px;border:1px solid #e91e63;border-radius:20px;margin:4px;cursor:pointer}
+.chip.sel{background:#e91e63;color:#fff}
+.small{color:#555;font-size:14px}
+.step{padding:10px;border-left:4px solid #ccc;margin-left:8px}
+.step.done{border-color:green;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<b>GiftKaro</b>
+<div>Free Delivery All India | 5 to 7 Days | 7 Days Return</div>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('track')">Track Order</button>
+<button onclick="show('help')">Help</button>
+</nav>
+</header>
+
+<div id="home" class="page on"></div>
+
+<div id="product" class="page">
+<button onclick="show('home')">Back</button>
+<div id="pdetail"></div>
+<h3>Colour choose karo</h3><div id="colours"></div>
+<h3>Size choose karo</h3><div id="sizes"></div>
+<h3>Gift message</h3>
+<input id="sender" placeholder="Bhejne wale ka naam">
+<textarea id="msg" placeholder="Gift par kya likhna hai"></textarea>
+<button class="buy" onclick="show('checkout')">Buy Now</button>
+</div>
+
+<div id="checkout" class="page">
+<h2>Payment</h2>
+<div class="card" id="summary"></div>
+<input id="cname" placeholder="Customer ka naam">
+<input id="cphone" placeholder="Phone number">
+<textarea id="caddr" placeholder="Poora address, sheher, PIN code"></textarea>
+<div class="card" style="text-align:center">
+<h3>QR scan karke payment karo</h3>
+<p><b>UPI ID: pleasehelpkumar12@fam</b></p>
+<p>Tinku Kumar</p>
+<p class="small">Yahan tumhara asli QR photo lagega</p>
+<a id="upilink" href="#">UPI App se Pay Karo</a>
+</div>
+<label>Payment screenshot upload karo</label>
+<input type="file" id="shot" accept="image/*">
+<p class="small">COD available nahi hai. Payment check karke order confirm hoga.</p>
+<button class="buy" onclick="placeOrder()">Place Order</button>
+</div>
+
+<div id="track" class="page">
+<h2>Track Order</h2>
+<input id="tid" placeholder="Order ID, jaise GK1001">
+<input id="tphone" placeholder="Apna phone number">
+<button class="buy" onclick="trackOrder()">Track</button>
+<div id="tresult"></div>
+</div>
+
+<div id="help" class="page">
+<h2>Need Help</h2>
+<input id="hid" placeholder="Order ID">
+<input id="hname" placeholder="Tumhara naam">
+<input id="hemail" placeholder="Tumhara email">
+<textarea id="hprob" placeholder="Apni problem likho"></textarea>
+<button class="buy" onclick="sendHelp()">Send</button>
+<p class="small">Reply tumhare email par 24 ghante me aayega.</p>
+</div>
+
+<div id="admin" class="page">
+<h2>My Orders</h2>
+<div id="orders"></div>
+</div>
+
+<script>
+const products=[
+{id:1,name:"Normal Birthday Box",price:599,mrp:1299,desc:"Birthday ke liye normal gift box"},
+{id:2,name:"Normal Boyfriend Hamper",price:699,mrp:1499,desc:"Boyfriend ke liye normal hamper"},
+{id:3,name:"Premium Birthday Box",price:2899,mrp:5799,desc:"Birthday ke liye premium bada box"},
+{id:4,name:"Premium Boyfriend Hamper",price:2999,mrp:5999,desc:"Boyfriend ke liye premium bada hamper"}
+];
+let cur=null,colour="Black",size="M";
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function renderHome(){
+document.getElementById('home').innerHTML="<h2>Gift choose karo</h2>"+products.map(p=>`
+<div class="card"><h3>${p.name}</h3><p>${p.desc}</p>
+<p><span class="mrp">Rs ${p.mrp}</span> <span class="price">Rs ${p.price}</span></p>
+<p class="small">Free Delivery | 5 to 7 Days | 7 Days Return</p>
+<button class="buy" onclick="openP(${p.id})">View Gift</button></div>`).join('');
+}
+function chips(id,arr,fn){
+document.getElementById(id).innerHTML=arr.map(x=>`<span class="chip" onclick="${fn}('${x}',this)">${x}</span>`).join('');
+}
+function openP(id){
+cur=products.find(p=>p.id===id);
+document.getElementById('pdetail').innerHTML=`<div class="card"><h2>${cur.name}</h2><p>${cur.desc}</p><p><span class="mrp">Rs ${cur.mrp}</span> <span class="price">Rs ${cur.price}</span></p></div>`;
+chips('colours',["Black","White","Pink","Blue","Green","Grey"],"setColour");
+chips('sizes',["S","M","L","XL"],"setSize");
+document.getElementById('summary').innerHTML=`<b>${cur.name}</b><br>Amount: <b>Rs ${cur.price}</b>`;
+document.getElementById('upilink').href=`upi://pay?pa=pleasehelpkumar12@fam&pn=Tinku%20Kumar&am=${cur.price}&cu=INR`;
+show('product');
+}
+function setColour(v,el){colour=v;el.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel')}
+function setSize(v,el){size=v;el.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));el.classList.add('sel')}
+function getOrders(){return JSON.parse(localStorage.getItem('gkorders')||'[]')}
+function saveOrders(o){localStorage.setItem('gkorders',JSON.stringify(o))}
+function placeOrder(){
+if(!document.getElementById('cname').value||!document.getElementById('cphone').value||!document.getElementById('caddr').value){alert('Naam, phone aur address bharo');return}
+if(!document.getElementById('shot').files.length){alert('Payment screenshot upload karo');return}
+let orders=getOrders();
+let oid="GK"+(1001+orders.length);
+orders.push({oid,product:cur.name,price:cur.price,colour,size,
+sender:document.getElementById('sender').value,msg:document.getElementById('msg').value,
+name:document.getElementById('cname').value,phone:document.getElementById('cphone').value,
+addr:document.getElementById('caddr').value,status:"Order Confirmed"});
+saveOrders(orders);
+alert("Order mil gaya. Tumhara Order ID hai "+oid+". Payment check karke confirm hoga.");
+show('track');
+}
+function trackOrder(){
+let o=getOrders().find(x=>x.oid===document.getElementById('tid').value.trim()&&x.phone===document.getElementById('tphone').value.trim());
+if(!o){document.getElementById('tresult').innerHTML="<p>Order nahi mila. ID aur phone check karo.</p>";return}
+let steps=["Order Confirmed","Packed","Shipped","Out for Delivery","Delivered"];
+let i=steps.indexOf(o.status);
+document.getElementById('tresult').innerHTML=`<div class="card"><h3>${o.product}</h3><p>Delivery 5 to 7 days me</p>`+
+steps.map((s,j)=>`<div class="step ${j<=i?'done':''}">${j<=i?'Done: ':'Pending: '}${s}</div>`).join('')+"</div>";
+}
+function sendHelp(){
+let subject=encodeURIComponent("GiftKaro Help "+document.getElementById('hid').value);
+let body=encodeURIComponent(document.getElementById('hname').value+"\n"+document.getElementById('hemail').value+"\n"+document.getElementById('hprob').value);
+location.href=`mailto:Tsingh37572@gmail.com?subject=${subject}&body=${body}`;
+}
+function renderAdmin(){
+let orders=getOrders();
+document.getElementById('orders').innerHTML=orders.length?orders.map((o,i)=>`
+<div class="card"><b>${o.oid}</b> ${o.product}<br>Rs ${o.price} | ${o.colour} | Size ${o.size}<br>
+${o.name}, ${o.phone}<br>${o.addr}<br>Sender: ${o.sender}<br>Message: ${o.msg}<br>
+<select onchange="setStatus(${i},this.value)">
+${["Order Confirmed","Packed","Shipped","Out for Delivery","Delivered"].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}
+</select></div>`).join(''):"<p>Abhi koi order nahi hai.</p>";
+}
+function setStatus(i,v){let o=getOrders();o[i].status=v;saveOrders(o);alert('Status badal gaya: '+v)}
+renderHome();
+if(location.hash==="#admin"){show('admin');renderAdmin()}
+</script>
+</body>
+</html>
