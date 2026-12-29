@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gift Hampers</title>
+<title>GiftKaro</title>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#fff5f7;color:#222}
 header{background:#c2185b;color:#fff;text-align:center;padding:20px}
@@ -21,7 +21,7 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0 14px;border:1px solid
 </head>
 <body>
 <header>
-<h1>Gift Hampers</h1>
+<h1>GiftKaro</h1>
 <p>Beautiful gifts for every special person</p>
 <p>Free Delivery</p>
 </header>
@@ -53,21 +53,21 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0 14px;border:1px solid
 <section class="qr">
 <h2>Payment</h2>
 <p>Scan this QR code to make the payment.</p>
-<img src="qr.jpg" onerror="this.onerror=null;this.src='qr.png'" alt="Payment QR Code">
+<img src="Screenshot_20261229-082251.jpg" alt="Payment QR Code">
 <p>After payment, please send the payment screenshot on WhatsApp.</p>
 </section>
 
 <script>
 const products=[
-{name:"Normal Boyfriend Hamper",price:699,img:"boyfriend-normal.jpg",desc:"Wallet, perfume, chocolates, keychain and a greeting card."},
-{name:"Premium Boyfriend Hamper",price:2999,img:"boyfriend-premium.jpg",desc:"Shirt, trouser, name bottle, watch, wallet, chocolate, perfume and a card."},
-{name:"Normal Birthday Box",price:599,img:"birthday-normal.jpg",desc:"Teddy, photo prints, birthday candle, card, photo keychain and chocolates. Please send your photo on WhatsApp after ordering."},
-{name:"Premium Birthday Box",price:2899,img:"birthday-premium.jpg",desc:"Shirt, trouser, name bottle, teddy, photo prints, chocolates, watch and a card. Please send your photo on WhatsApp after ordering."}
+{name:"Normal Boyfriend Hamper",price:699,img:"Screenshot_20261229-095606.jpg",desc:"Wallet, perfume, chocolates, keychain and a greeting card."},
+{name:"Premium Boyfriend Hamper",price:2999,img:"Screenshot_20261229-095612.jpg",desc:"Shirt, trouser, name bottle, watch, wallet, chocolate, perfume and a card."},
+{name:"Normal Birthday Box",price:599,img:"Screenshot_20261229-095619.jpg",desc:"Teddy, photo prints, birthday candle, card, photo keychain and chocolates. Please send your photo on WhatsApp after ordering."},
+{name:"Premium Birthday Box",price:2899,img:"Screenshot_20261229-095624.jpg",desc:"Shirt, trouser, name bottle, teddy, photo prints, chocolates, watch and a card. Please send your photo on WhatsApp after ordering."}
 ];
 const grid=document.getElementById("products");
 const gift=document.getElementById("gift");
 products.forEach((p,i)=>{
-grid.innerHTML+=`<div class="card"><img src="${p.img}" onerror="this.onerror=null;this.src='${p.img.replace('.jpg','.png')}'" alt="${p.name}"><div class="box"><h3>${p.name}</h3><p>${p.desc}</p><p>You can send this gift to anyone: boyfriend, girlfriend, friend, brother, sister, mother, father, anyone.</p><p class="price">Rs. ${p.price}</p><button onclick="selectGift(${i})">Buy Now</button></div></div>`;
+grid.innerHTML+=`<div class="card"><img src="${p.img}" alt="${p.name}"><div class="box"><h3>${p.name}</h3><p>${p.desc}</p><p>You can send this gift to anyone: boyfriend, girlfriend, friend, brother, sister, mother, father, anyone.</p><p class="price">Rs. ${p.price}</p><button onclick="selectGift(${i})">Buy Now</button></div></div>`;
 gift.innerHTML+=`<option value="${i}">${p.name} - Rs. ${p.price}</option>`;
 });
 function updateTotal(){document.getElementById("total").innerText="Total Amount: Rs. "+products[gift.value].price+" (Free Delivery)";}
