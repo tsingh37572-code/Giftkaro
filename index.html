@@ -13,11 +13,13 @@ header{background:#e91e63;color:#fff;text-align:center;padding:25px 15px}
 .price{font-size:24px;font-weight:bold;color:#e91e63}
 button{background:#e91e63;color:#fff;border:0;padding:14px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer;width:100%;margin:8px 0}
 .green{background:#20b455}
-.blue{background:#1565c0}
 input,select,textarea{width:100%;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
 .qr{display:block;width:100%;max-width:320px;margin:15px auto;border-radius:12px}
 .center{text-align:center}
-.upi{font-size:19px;font-weight:bold;background:#f1f1f1;padding:14px;border-radius:10px;word-break:break-all;text-align:center}
+.upibox{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f1f1f1;padding:14px;border-radius:10px;cursor:pointer}
+.upibox span{font-size:18px;font-weight:bold;word-break:break-all}
+.upibox b{font-size:24px}
+#payment{display:none}
 </style>
 </head>
 <body>
@@ -42,18 +44,22 @@ input,select,textarea{width:100%;padding:12px;margin:6px 0 14px;border:1px solid
 <label>Delivery Address</label><textarea id="address" placeholder="Enter full delivery address"></textarea>
 <label>Gift Message</label><textarea id="message" placeholder="Write your gift message"></textarea>
 <label>Sender Name</label><input id="sender" placeholder="Enter sender name">
-<button onclick="placeOrder()">Place Order on WhatsApp</button>
+<h3 id="total"></h3>
+<button onclick="nextToPayment()">Next to Payment →</button>
 </section>
 
-<section>
+<section id="payment">
 <h2 class="center">Payment</h2>
 <p class="center">Scan this QR code to make the payment.</p>
 <img class="qr" src="IMG_20261229_111321_168.jpg" alt="Payment QR Code">
-<p class="center">UPI ID</p>
-<p class="upi">pleasehelpkumar12@fam</p>
-<button class="blue" onclick="copyUpi()">Copy UPI ID</button>
+<p class="center">UPI ID (tap to copy)</p>
+<div class="upibox" onclick="copyUpi()">
+<span>pleasehelpkumar12@fam</span><b>📋</b>
+</div>
 <button class="green" id="payBtn" onclick="payNow()">Pay Now</button>
-<button class="green" onclick="sendScreenshot()">Send Payment Screenshot on WhatsApp</button>
+<p class="center">Payment karne ke baad wapas isi page par aao, phir neeche wala button dabao.</p>
+<button class="green" onclick="placeOrder()">Place Order on WhatsApp</button>
+<p class="center">WhatsApp par payment ka screenshot bhi bhej dena.</p>
 </section>
 </div>
 
@@ -71,23 +77,29 @@ grid.innerHTML+=`<div class="card"><img src="${p.img}" alt="${p.name}"><h2>${p.n
 gift.innerHTML+=`<option value="${i}">${p.name} - Rs. ${p.price}</option>`;
 });
 function updatePay(){
-document.getElementById("payBtn").innerText="Pay Rs. "+products[gift.value].price+" Now";
+const p=products[gift.value];
+document.getElementById("total").innerText="Total Amount: Rs. "+p.price+" (Free Delivery)";
+document.getElementById("payBtn").innerText="Pay Rs. "+p.price+" Now";
 }
 function selectGift(i){gift.value=i;updatePay();document.getElementById("order").scrollIntoView({behavior:"smooth"});}
 gift.onchange=updatePay;updatePay();
-function placeOrder(){
-const p=products[gift.value];
-const text=`New Order%0A%0AGift: ${p.name}%0APrice: Rs. ${p.price}%0AColour: ${colour.value}%0ASize: ${size.value}%0AName: ${name.value}%0APhone: ${phone.value}%0AAddress: ${address.value}%0AGift Message: ${message.value}%0ASender Name: ${sender.value}`;
-window.open("https://wa.me/919065689915?text="+text,"_blank");
+function nextToPayment(){
+if(!name.value.trim()||!phone.value.trim()||!address.value.trim()){
+alert("Please fill your name, phone number and delivery address first.");
+return;
+}
+document.getElementById("payment").style.display="block";
+document.getElementById("payment").scrollIntoView({behavior:"smooth"});
 }
 function payNow(){
 const p=products[gift.value];
 window.location.href="upi://pay?pa=pleasehelpkumar12@fam&pn=Tinku%20Kumar&am="+p.price+"&cu=INR&tn=GiftKaro%20Order";
 }
 function copyUpi(){navigator.clipboard.writeText("pleasehelpkumar12@fam");alert("UPI ID copied");}
-function sendScreenshot(){
+function placeOrder(){
 const p=products[gift.value];
-window.open("https://wa.me/919065689915?text=I%20have%20paid%20Rs.%20"+p.price+"%20for%20"+encodeURIComponent(p.name)+".%20I%20am%20sending%20the%20payment%20screenshot.","_blank");
+const text=`New Order%0A%0AGift: ${p.name}%0APrice: Rs. ${p.price}%0AColour: ${colour.value}%0ASize: ${size.value}%0AName: ${name.value}%0APhone: ${phone.value}%0AAddress: ${address.value}%0AGift Message: ${message.value}%0ASender Name: ${sender.value}%0A%0AI have made the payment. I am sending the payment screenshot.`;
+window.open("https://wa.me/919065689915?text="+text,"_blank");
 }
 </script>
 </body>
